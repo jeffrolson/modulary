@@ -1,0 +1,10 @@
+{
+  "$comment": "Drop a modulary.json at the root of a CONSUMING project to declare which Modulary capabilities it uses. Running '/modulary:add' with no argument reads this file and instantiates everything listed, skipping anything already present. This makes a project's module usage declarative, reproducible, and reviewable in a pull request. The packs list stays empty until packs ship; see packs/README.md.",
+  "version": 1,
+  "modules": [
+    "subscribers",
+    "engagement-analytics",
+    "audit-log"
+  ],
+  "packs": []
+}

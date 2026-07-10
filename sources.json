@@ -1,0 +1,27 @@
+{
+  "$comment": "Configurable source list read by the find, list, and add verbs. Day one is a single local source. Later you can add 'github' or 'url' sources, or repoint everything at a hosted registry, WITHOUT editing any skill. The verbs read this file; they never hard-code where modules and packs live. Local 'path' values resolve relative to THIS FILE's directory (the plugin root when installed, the repo root in development). Each source is expected to contain a modules/ directory, and optionally a packs/ directory.",
+  "version": 1,
+  "sources": [
+    {
+      "id": "core",
+      "type": "local",
+      "path": ".",
+      "description": "The curated modules and packs bundled in this repository (./modules and ./packs)."
+    }
+  ],
+  "$futureSourceExamples": [
+    {
+      "id": "community-pack",
+      "type": "github",
+      "repo": "someuser/their-modulary-modules",
+      "ref": "<pin-to-a-commit-sha>",
+      "description": "Example: a community contributor's modules and packs referenced by repo."
+    },
+    {
+      "id": "hosted-registry",
+      "type": "url",
+      "url": "https://registry.example.dev/modulary/index.json",
+      "description": "Example: a hosted registry index, once the library outgrows hand-curation."
+    }
+  ]
+}

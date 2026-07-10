@@ -1,0 +1,27 @@
+{
+  "name": "modulary",
+  "owner": {
+    "name": "Jeff Olson"
+  },
+  "description": "A community library of stack-agnostic capability modules that an AI agent lowers into your project's stack.",
+  "version": "0.2.0",
+  "plugins": [
+    {
+      "name": "modulary",
+      "source": "./",
+      "description": "The Modulary toolkit: new, find, list, and add for a library of stack-agnostic capability modules.",
+      "version": "0.2.0",
+      "category": "development",
+      "keywords": [
+        "modules",
+        "capability",
+        "scaffolding",
+        "agentic",
+        "reuse"
+      ],
+      "author": {
+        "name": "Jeff Olson"
+      }
+    }
+  ]
+}

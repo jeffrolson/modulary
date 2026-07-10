@@ -1,0 +1,37 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  modules:
+    name: Module lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate every module
+        run: python3 scripts/validate_module.py
+      - name: Fail on stack-term warnings
+        # The validator exits 0 on WARN; PRs must be clean of stack leaks too.
+        run: |
+          out=$(python3 scripts/validate_module.py)
+          echo "$out"
+          if echo "$out" | grep -q "stack-specific terms"; then
+            echo "::error::Stack-specific terms found. Generalize them (see the translation table in skills/new/SKILL.md)."
+            exit 1
+          fi
+
+  plugin:
+    name: Plugin manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Validate marketplace and plugin
+        run: claude plugin validate .

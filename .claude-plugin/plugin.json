@@ -1,0 +1,19 @@
+{
+  "name": "modulary",
+  "version": "0.2.0",
+  "description": "Work with a library of stack-agnostic capability modules: new (author a module), find (recommend reuse), list (inventory), add (instantiate modules, a pack, or a modulary.json manifest into your project). The library holds project-agnostic specs; add lowers a chosen module into a build-ready spec for your current stack.",
+  "author": {
+    "name": "Jeff Olson"
+  },
+  "homepage": "https://github.com/jeffrolson/modulary",
+  "repository": "https://github.com/jeffrolson/modulary",
+  "license": "MIT",
+  "keywords": [
+    "modules",
+    "capability",
+    "agentic",
+    "reuse",
+    "scaffolding",
+    "packs"
+  ]
+}
